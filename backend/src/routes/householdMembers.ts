@@ -32,6 +32,7 @@ router.get('/', requireAuth, async (req: AuthedRequest, res) => {
       .select(
         'hm.id',
         'hm.household_id',
+        'hm.user_id as user_db_id',
         'hm.display_name',
         'hm.role',
         'hm.is_active',
@@ -206,7 +207,15 @@ router.get('/:id/accounts', requireAuth, async (req: AuthedRequest, res) => {
     if (!member.user_id) return res.json([]);
 
     const rows = await db('accounts')
-      .select('id', 'name', 'bank_name', 'account_number_last4', 'metadata', 'is_active')
+      .select(
+        'id',
+        'name',
+        'bank_name',
+        'account_number_last4',
+        'account_type',
+        'metadata',
+        'is_active',
+      )
       .where({ user_id: member.user_id, household_id: member.household_id })
       .orderBy('id', 'desc');
 
@@ -237,29 +246,61 @@ router.post('/:id/accounts', requireAuth, async (req: AuthedRequest, res) => {
       return res.status(400).json({ error: 'Member has no user account.' });
     }
 
-    const { bank_name, account_number, account_name } = req.body || {};
-    if (!bank_name || !account_number) {
-      return res.status(400).json({ error: 'bank_name and account_number required.' });
+    const { bank_name, account_number, account_name, account_type, payment_account_id } =
+      req.body || {};
+    const accountType = String(account_type || 'bank').toLowerCase();
+    const allowedTypes = new Set(['bank', 'card', 'savings', 'investment', 'cash', 'other']);
+    if (!allowedTypes.has(accountType)) {
+      return res.status(400).json({ error: 'Invalid account_type.' });
+    }
+    if (!bank_name) {
+      return res.status(400).json({ error: 'bank_name required.' });
     }
 
-    const digits = String(account_number).replace(/\D/g, '');
-    if (!digits) {
-      return res.status(400).json({ error: 'account_number must be numeric.' });
+    const paymentAccountId = payment_account_id ? Number(payment_account_id) : null;
+    if (accountType === 'card') {
+      if (!paymentAccountId) {
+        return res.status(400).json({ error: 'payment_account_id required for card.' });
+      }
     }
-    const last4 = digits.slice(-4) || null;
-    let encrypted: Buffer;
-    try {
-      const key = getAccountKey();
-      encrypted = encryptAccountNumber(digits, key);
-    } catch (err) {
-      console.error(err);
-      return res.status(500).json({ error: 'Account encryption failed.' });
+
+    let digits = String(account_number ?? '').replace(/\D/g, '');
+    if (accountType !== 'card' && !digits) {
+      return res.status(400).json({ error: 'account_number required.' });
+    }
+    if (digits && digits.length < 4) {
+      return res.status(400).json({ error: 'account_number must be at least 4 digits.' });
+    }
+    const last4 = digits ? digits.slice(-4) : null;
+    let encrypted: Buffer | null = null;
+    if (digits) {
+      try {
+        const key = getAccountKey();
+        encrypted = encryptAccountNumber(digits, key);
+      } catch (err) {
+        console.error(err);
+        return res.status(500).json({ error: 'Account encryption failed.' });
+      }
+    }
+
+    if (paymentAccountId) {
+      const paymentAccount = await db('accounts')
+        .select('id', 'household_id', 'account_type')
+        .where({ id: paymentAccountId })
+        .first();
+      if (!paymentAccount || paymentAccount.household_id !== member.household_id) {
+        return res.status(400).json({ error: 'Invalid payment_account_id.' });
+      }
+      if (paymentAccount.account_type === 'card') {
+        return res.status(400).json({ error: 'payment_account_id must be a bank account.' });
+      }
     }
 
     const metadata = {
       verification_status: 'pending',
       provider: 'openbanking',
       account_number_masked: last4 ? `****${last4}` : null,
+      payment_account_id: paymentAccountId,
     };
 
     const [id] = await db('accounts').insert({
@@ -267,7 +308,7 @@ router.post('/:id/accounts', requireAuth, async (req: AuthedRequest, res) => {
       user_id: member.user_id,
       name: account_name || `${bank_name} 계좌`,
       bank_name,
-      account_type: 'bank',
+      account_type: accountType,
       account_number_encrypted: encrypted,
       account_number_last4: last4,
       metadata: JSON.stringify(metadata),
@@ -475,12 +516,9 @@ router.put('/:id', requireAuth, async (req: AuthedRequest, res) => {
       }
     }
 
-    if (is_master !== undefined && is_master !== null && is_master !== '') {
+    if (isMaster && is_master !== undefined && is_master !== null && is_master !== '') {
       if (!member.user_id) {
         return res.status(400).json({ error: 'Member has no user account.' });
-      }
-      if (!isMaster) {
-        return res.status(403).json({ error: 'Forbidden.' });
       }
       const masterValue =
         is_master === 1 || is_master === '1' || is_master === true ? 1 : 0;

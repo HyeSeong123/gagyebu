@@ -9,6 +9,8 @@
     "start": "node dist/index.js",
     "migrate": "ts-node -r tsconfig-paths/register src/db/migrate.ts",
     "seed": "ts-node -r tsconfig-paths/register src/db/seed_demo.ts",
+    "backfill:transfer:dry": "ts-node -r tsconfig-paths/register src/scripts/backfillTransfers.ts --dry-run --all --include-saving --day-window=1",
+    "backfill:transfer": "ts-node -r tsconfig-paths/register src/scripts/backfillTransfers.ts --apply --all --include-saving --day-window=1",
     "lint": "echo 'add linter scripts if desired'"
   },
   "keywords": [],

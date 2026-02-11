@@ -292,11 +292,10 @@ router.get('/accounts/:accountId/transactions', requireAuth, async (req: AuthedR
       const name = kind === 'income' ? '미분류-수입' : '미분류-지출';
       const existing = await db('categories')
         .select('id')
-        .where({ user_id: account.user_id, household_id: account.household_id, name, kind })
+        .where({ household_id: account.household_id, name, kind })
         .first();
       if (existing) return existing.id;
       const [id] = await db('categories').insert({
-        user_id: account.user_id,
         household_id: account.household_id,
         name,
         kind,

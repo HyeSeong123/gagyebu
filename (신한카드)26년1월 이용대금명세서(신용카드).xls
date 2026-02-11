@@ -1,0 +1,485 @@
+<html xmln:x="urn:schemas-microsoft-com:office:excel"> 	<head> 		<meta http-equiv="content-type" content="application/vnd.ms-excel; charset=UTF-8"> 		<xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet> 			<x:Name>Excel Sheet</x:Name> 			<x:WorksheetOptions><x:Panes></x:Panes></x:WorksheetOptions> 		</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml> 	</head> 	<body> 
+	<table border="1">
+		<tbody><tr>
+			<td align="center">
+				<span data-bind-text="this_excel_caption">26년1월 이용대금명세서(신용카드)</span>
+			</td>
+		</tr>
+	    <tr>
+	        <td>
+	        	<table border="1">
+					<caption>이용대금명세서목록</caption>
+		            <colgroup>
+		                <col style="width:15%">
+		                <col style="width:13%">
+		                <col style="width:10%">
+		                <col style="width:auto">
+		                <col style="width:20%">
+		            </colgroup>
+					<thead>
+						<tr>
+						   <th scope="col">카드부분</th>
+		                   <th scope="col">결제일</th>
+		                   <th scope="col">결제순번</th>
+		                   <th scope="col" colspan="2">결제계좌</th>
+		                   <th scope="col" colspan="2">명세서수령방법</th>	<!-- C2022100664191_HPG 엑셀 다운로드 이용대금 명세서 문구 수정 요청의 件 -->
+		            	</tr>
+					</thead>
+					<tbody>
+		               <tr>
+		                   <td data-bind-text="excelInfo.cardNm">신한카드</td>
+		                   <td data-bind-text="excelInfo.comm_snc_d">2026.01.20</td>
+		                   <td style="mso-number-format:&quot;\@&quot;;" data-bind-text="excelInfo.sncSeq">0002</td>	<!-- C2022100664191_HPG 엑셀 다운로드 이용대금 명세서 문구 수정 요청의 件 -->
+		                   <td data-bind-text="excelInfo.accNo" colspan="2">신한은행 / 11046*****25</td>
+		                   <td data-bind-text="excelInfo.l_s_mtx_stmt_acpt_mtd" colspan="2">모바일(신한 SOL페이)</td>
+		               </tr>
+		           </tbody>
+				</table>
+	        </td>
+	    </tr>
+	    <tr>
+	    	<td>
+		    	<ul>
+			        <li>※ <strong>이용대금명세서 작성(<span data-bind-text="excelInfo.comm_info_end_d"></span>) 이후 발생한 매출취소 및 선결제 금액은 명세서에 반영되지 않습니다.</strong><br>변경된 결제잔액은 <strong>당일결제잔액조회</strong>에서 확인하시기 바랍니다.</li>
+			        <li>※ 명세서 제작일(보통 해당 결제일의 10일 전후)에는 당월 명세서가 조회안될 수 있으며,<br>이 경우 다음날 조회하시면 정상적으로 조회되오니 참고하시기 바랍니다. </li>
+			        <li>※ 최근 1개월내 자동이체변경 시 실제인출 계좌가 상이할 수 있으므로 확인하시기 바랍니다.</li>
+			    </ul>
+		    </td>
+	    </tr>
+	</tbody></table>
+	<br>
+	<table border="1">
+	    <tbody><tr>
+	        <td align="center"><b>카드이용금액</b></td>
+	        <td rowspan="2" width="2">&nbsp;</td>
+	        <td align="center"><b>요약정보</b></td>
+	    </tr>
+	    <tr>
+	        <td>
+	            <table border="1">
+	                <tbody><tr>
+						<td>
+							<strong>신용카드 </strong>
+							<strong data-bind-text="lData12474_excel.comm_rcp_uma">353,856</strong>
+							<strong>원</strong>
+	                	</td>
+					</tr>
+	                <tr>
+						<td>
+							<table border="1">
+								<caption>카드이용금액</caption>
+								<colgroup>
+									<col style="width:25%">
+									<col style="width:35%">
+									<col style="width:40%">
+								</colgroup>
+								<thead>
+								  <tr>
+									  <th>월구분</th>
+									  <th>사용 분류</th>
+									  <th>이용 금액</th>
+								  </tr>
+								</thead>
+								<tfoot>
+									<tr>
+										<th scope="row" colspan="2">입금하실 금액</th>
+										<td style="text-align: right;" data-bind-text="lData12474_excel.comm_rcp_uma">353,856</td>	<!-- C2022100664191_HPG 엑셀 다운로드 이용대금 명세서 문구 수정 요청의 件 -->
+									</tr>
+								</tfoot>
+								<tbody>
+									<tr>
+										<th scope="row"><span>전월</span></th>
+										<th>전월미결제금액</th>
+										<td data-bind-text="lData12474_excel.comm_bf_m_un_st_at">0</td>
+									</tr>
+									<tr>
+										<th scope="row"><span>전월</span></th>
+										<th>연체이자</th>
+										<td data-bind-text="lData12474_excel.comm_bf_m_dyga">0</td>
+									</tr>
+									<tr>
+										<th scope="row" colspan="2">소계</th>
+										<td style="text-align: right;" data-bind-text="lData12474_excel.comm_bf_m_sm">0</td>	<!-- C2022100664191_HPG 엑셀 다운로드 이용대금 명세서 문구 수정 요청의 件 -->
+									</tr>
+									<tr>
+										<th scope="row">당월</th>
+										<th>대출금</th>
+										<td data-bind-text="lData12474_excel.comm_lon_sm">0</td>
+									</tr>
+									<tr>
+										<th scope="row"><span>당월</span></th>
+										<th>할부</th>
+										<td data-bind-text="lData12474_excel.comm_ns_sm">170,646</td>
+									</tr>
+									<tr>
+										<th scope="row"><span>당월</span></th>
+										<th>현금서비스</th>
+										<td data-bind-text="lData12474_excel.comm_cv_sm">0</td>
+									</tr>
+									<tr>
+										<th scope="row"><span>당월</span></th>
+										<th>일시불</th>
+										<td data-bind-text="lData12474_excel.comm_p_sm">183,210</td>
+									</tr>
+									<tr>
+										<th scope="row"><span>당월</span></th>
+										<th>해외이용</th>
+										<td data-bind-text="lData12474_excel.comm_vs_ue_sm">0</td>
+									</tr>
+									<tr>
+										<th scope="row"><span>당월</span></th>
+										<th>일부결제금액이월약정(리볼빙)</th>
+										<td data-bind-text="lData12474_excel.comm_vv_sm">0</td>
+									</tr>
+									<tr>
+										<th scope="row"><span>당월</span></th>
+										<th>연회비</th>
+										<td data-bind-text="lData12474_excel.comm_afe_at">0</td>
+									</tr>
+									<tr>
+										<th scope="row"><span>당월</span></th>
+										<th>하이세이브</th>
+										<td data-bind-text="lData12474_excel.comm_hisv_csb">0</td>
+									</tr>
+									<tr>
+										<th scope="row" colspan="2">소계</th>
+										<td style="text-align: right;" data-bind-text="lData12474_excel.comm_cmt_uma">353,856</td>	<!-- C2022100664191_HPG 엑셀 다운로드 이용대금 명세서 문구 수정 요청의 件 -->
+									</tr>
+								</tbody>
+							</table>
+	                	</td>
+					</tr>
+	            </tbody></table>
+	        </td>
+	        <td>
+	            <table border="1">
+	                <tbody><tr>
+	                	<td data-bind-each="mData12474_1"></td>
+	                </tr>
+	                <tr><td>
+	                	<table border="1">
+	                        <caption>마이신한포인트</caption>
+	                        <colgroup>
+	                            <col style="width:40%">
+	                            <col style="width:28%">
+	                            <col style="width:32%">
+	                        </colgroup>
+	                        <thead>
+	                          <tr>
+	                              <th>포인트명</th>
+	                              <th>잔여</th>
+	                              <th><span data-bind-text="lData12474_excel.pointExtinctionMonth">02</span>월 소멸예정</th>
+	                          </tr>
+	                        </thead>
+	                        <tbody data-bind-each="mData12474_2"></tbody>
+	                    </table>
+	                </td></tr>
+	                <tr><td>&nbsp;</td></tr>
+	                <tr>
+						<td align="center"><b>이번달 받으실 혜택</b></td>
+					</tr>
+	                <tr>
+						<td>
+							<strong>총 혜택금액 </strong>
+							<strong data-bind-text="lData12474_excel.comm_dc_dsm_sm">0</strong>
+							<strong>원</strong>
+	                	</td>
+					</tr>
+	                <tr>
+						<td>
+							<table border="1">
+								<caption>이달에 할인된 금액</caption>
+								<colgroup>
+									<col style="width:">
+									<col style="width:">
+								</colgroup>
+								<thead>
+								  <tr>
+									  <th>할인 분류</th>
+									  <th>할인 금액</th>
+								  </tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>이용금액할인</td>
+										<td data-bind-text="lData12474_excel.comm_uea_dc">0</td>
+									</tr>
+									<tr>
+										<td>탑스할인</td>
+										<td data-bind-text="lData12474_excel.comm_tps_dc">0</td>
+									</tr>
+									<tr>
+										<td>연회비면제</td>
+										<td data-bind-text="lData12474_excel.comm_afe_exo">0</td>
+									</tr>
+									<tr>
+										<td>복지할인</td>
+										<td data-bind-text="lData12474_excel.comm_wf_dca">0</td>
+									</tr>
+								</tbody>
+							</table>
+	                	</td>
+					</tr>
+	                <tr>
+						<td>
+							<strong>총 혜택금액 </strong>
+							<strong data-bind-text="lData12474_excel.comm_dc_dsm_sm_fe">0</strong>
+							<strong>원</strong>
+	                	</td>
+					</tr>
+	                <tr>
+						<td>
+							<table border="1">
+								<caption>이달에 할인된 수수료/이자</caption>
+								<colgroup>
+									<col style="width:">
+									<col style="width:">
+								</colgroup>
+								<thead>
+								  <tr>
+									  <th>할인 분류</th>
+									  <th>할인 금액</th>
+								  </tr>
+								</thead>
+								<tbody>
+									<tr>
+										<td>이용금액 할인</td>
+										<td data-bind-text="lData12474_excel.comm_fe_ir_dc">0</td>
+									</tr>
+									<tr>
+										<td>Tops 무이자할부</td>
+										<td data-bind-text="lData12474_excel.comm_tps_nn_ir_ns_dc">0</td>
+									</tr>
+									<tr>
+										<td>무이자할부</td>
+										<td data-bind-text="lData12474_excel.comm_nn_ir_ns">0</td>
+									</tr>
+								</tbody>
+							</table>
+	               		</td>
+					</tr>
+				</tbody></table>
+	        </td>
+	    </tr>
+	     <tr>
+	        <td colspan="3">
+	        	<p>
+	        		<strong>이용기간  일시불/할부:<span data-bind-text="lData12474_excel.comm_cl_cdg_trm_sr_dd_k">2025.12.07</span> ~ <span data-bind-text="lData12474_excel.comm_cl_cdg_trm_ed_dd_k">2026.01.06</span></strong>
+	        		<strong> 현금서비스: <span data-bind-text="lData12474_excel.comm_cv_cdg_trm_sr_dd_k">2025.11.21</span> ~ <span data-bind-text="lData12474_excel.comm_cv_cdg_trm_ed_dd_k">2025.12.22</span></strong>
+	            </p>
+	        </td>
+	    </tr>
+	</tbody></table>
+	<br>
+	
+	<table border="1">
+	    <tbody><tr>
+	        <td>
+	        	<table border="1" data-bind-visible="visibleBody" style="">
+		            <caption>이용일자별 카드사용내역</caption>
+		            <colgroup>
+		                <col style="width:9%">
+		                <col style="width:6%">
+		                <col style="width:auto">
+		                <col style="width:11%">
+		                <col style="width:3%">
+		                <col style="width:3%">
+		                <col style="width:11%">
+		                <col style="width:9%">
+		                <col style="width:6%">
+		                <col style="width:9%">
+		                <col style="width:7%">
+		            </colgroup>
+		            <thead>
+		                <tr>
+		                    <th scope="col" id="a1" rowspan="2">이용<br>일자</th>
+		                    <th scope="col" id="a2" rowspan="2">이용<br>카드</th>
+		                    <th scope="col" id="a3" rowspan="2">이용<br>가맹점</th>
+		                    <th scope="col" id="a4" rowspan="2">이용<br>금액</th>
+		                    <th scope="col" id="a5" rowspan="2">할<br>부<br>기<br>간</th>
+		                    <th scope="col" id="a6" rowspan="2">회<br>차</th>
+		                    <th scope="colgroup" id="a7" colspan="2">이번달 내실금액</th>
+		                    <th scope="col" id="a8" rowspan="2">적용<br>구분</th>
+		                    <th scope="col" id="a9" rowspan="2">결제<br>후<br>잔액</th>
+		                    <th scope="col" id="a10" rowspan="2">포인트<br>적립율<br>(마이<br>신한<br>포인트)</th>
+		                </tr>
+		                <tr>
+		                    <th scope="col" id="a7-c1" headers="a7">원금</th>
+		                    <th scope="col" id="a7-c2" headers="a7">수수료<br>(이자)</th>
+		                </tr>
+		            </thead>
+		            <tbody data-bind-html="excelBodyArr"><tr>                                                           <td headers="a1">2025.10.28</td>                <td headers="a2">본인648</td>                 <td headers="a3">삼성화재해상보험(주)</td>               <td headers="a4">1,246,700</td>                  <td headers="a5">12</td>                  <td headers="a6">3</td>                   <td headers="a7 a7-c1">103,800</td>      <td headers="a7 a7-c2">16,246</td>    <td headers="a8"></td>               <td headers="a9">934,200</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.11.19</td>                <td headers="a2">본인648</td>                 <td headers="a3">주식회사 무신사페이먼츠(MU</td>               <td headers="a4">151,940</td>                  <td headers="a5">3</td>                  <td headers="a6">2</td>                   <td headers="a7 a7-c1">50,600</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8">무이자</td>               <td headers="a9">50,600</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                                             <th colspan="4" id="ar1">할부 합계</th>                         <td headers="ar1 a5"></td>                                                   <td headers="ar1 a6"></td>                                                   <td headers="ar1 a7-c1"><strong>154,400</strong></td>      <td headers="ar1 a7-c2"><strong>16,246</strong></td>    <td headers="ar1 a8"></td>                                                   <td headers="ar1 a9"><strong>984,800</strong></td>    <td headers="ar1 a10"></td>                                              </tr>                                                                        <tr>                                                           <td headers="a1">2025.12.17</td>                <td headers="a2">본인648</td>                 <td headers="a3">GS25 대덕다사랑점</td>               <td headers="a4">3,800</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">3,800</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.18</td>                <td headers="a2">본인648</td>                 <td headers="a3">(주) 에스에이치에너지 세종주유소</td>               <td headers="a4">30,000</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">30,000</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.19</td>                <td headers="a2">본인648</td>                 <td headers="a3">돈까스정석</td>               <td headers="a4">28,000</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">28,000</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.21</td>                <td headers="a2">본인648</td>                 <td headers="a3">㈜우아한형제들</td>               <td headers="a4">20,169</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">20,169</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.23</td>                <td headers="a2">본인648</td>                 <td headers="a3">주식회사 유니온</td>               <td headers="a4">10,000</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">10,000</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.23</td>                <td headers="a2">본인648</td>                 <td headers="a3">네이버페이</td>               <td headers="a4">4,374</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">4,374</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.23</td>                <td headers="a2">본인648</td>                 <td headers="a3">네이버페이</td>               <td headers="a4">12,534</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">12,534</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.24</td>                <td headers="a2">본인648</td>                 <td headers="a3">(주) 에스에이치에너지 세종주유소</td>               <td headers="a4">30,000</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">30,000</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.27</td>                <td headers="a2">본인648</td>                 <td headers="a3">GS25 대덕다사랑점</td>               <td headers="a4">1,950</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">1,950</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.29</td>                <td headers="a2">본인648</td>                 <td headers="a3">(주) 에스에이치에너지 세종주유소</td>               <td headers="a4">20,000</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">20,000</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.30</td>                <td headers="a2">본인648</td>                 <td headers="a3">주식회사 유니온</td>               <td headers="a4">10,000</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">10,000</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.31</td>                <td headers="a2">본인648</td>                 <td headers="a3">스마트생활서비스 이용수수료</td>               <td headers="a4">6,900</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">6,900</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2025.12.31</td>                <td headers="a2">본인648</td>                 <td headers="a3">12월카드사용알림서비스이용료</td>               <td headers="a4">200</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">200</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                           <td headers="a1">2026.01.01</td>                <td headers="a2">본인648</td>                 <td headers="a3">네이버페이</td>               <td headers="a4">5,283</td>                  <td headers="a5"></td>                  <td headers="a6"></td>                   <td headers="a7 a7-c1">5,283</td>      <td headers="a7 a7-c2">0</td>    <td headers="a8"></td>               <td headers="a9">0</td>       <td headers="a10">0.00</td>           </tr>                                                      <tr>                                                                             <th colspan="4" id="ar1">일시불(일반) 소계</th>                         <td headers="ar1 a5"></td>                                                   <td headers="ar1 a6"></td>                                                   <td headers="ar1 a7-c1"><strong>183,210</strong></td>      <td headers="ar1 a7-c2"><strong>0</strong></td>    <td headers="ar1 a8"></td>                                                   <td headers="ar1 a9"><strong>0</strong></td>    <td headers="ar1 a10"></td>                                              </tr>    							                                         <tr>                                                                             <th colspan="4" id="ar1">일시불 합계</th>                         <td headers="ar1 a5"></td>                                                   <td headers="ar1 a6"></td>                                                   <td headers="ar1 a7-c1"><strong>183,210</strong></td>      <td headers="ar1 a7-c2"><strong>0</strong></td>    <td headers="ar1 a8"></td>                                                   <td headers="ar1 a9"><strong>0</strong></td>    <td headers="ar1 a10"></td>                                              </tr>   							                                           <tr>                                                                             <th colspan="4" id="ar1">총합계</th>                         <td headers="ar1 a5"></td>                                                   <td headers="ar1 a6"></td>                                                   <td headers="ar1 a7-c1"><strong>337,610</strong></td>      <td headers="ar1 a7-c2"><strong>16,246</strong></td>    <td headers="ar1 a8"></td>                                                   <td headers="ar1 a9"><strong>984,800</strong></td>    <td headers="ar1 a10"></td>                                              </tr>                                                                        </tbody>
+		            <tfoot>
+	                    <tr data-bind-visible="!visibleBody" style="display: none;">
+	                        <th colspan="11">이용일자별 카드사용내역이 없습니다.</th>
+	                    </tr>
+	                </tfoot>
+		        </table>
+	        </td>
+	    </tr>
+	    <tr><td>&nbsp;</td></tr>
+	    <tr>
+	    	<td>
+	    		<table border="1" data-bind-visible="visibleLoan" style="display: none;">
+		            <caption>장기카드대출(카드론) 이용내역</caption>
+		            <colgroup>
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		            </colgroup>
+		            <thead>
+		                <tr>
+		                    <th scope="col" id="h1" rowspan="2">대출일자</th>
+		                    <th scope="col" id="h2" rowspan="2">대출내역</th>
+		                    <th scope="col" id="h3" rowspan="2">대출원금</th>
+		                    <th scope="col" id="h4" rowspan="2">대출기간</th>
+		                    <th scope="col" id="h5" rowspan="2">대출회차</th>
+		                    <th scope="colgroup" id="h6" colspan="2">이번 달 내실 금액</th>
+		                    <th scope="col" id="h7" rowspan="2">결제후<br>대출잔액</th>
+		                </tr>
+		                <tr>
+		                    <th scope="col" id="h6-c1" headers="a6">원금</th>
+		                    <th scope="col" id="h6-c2" headers="a6">수수료<br>(이자)</th>
+		                </tr>
+		            </thead>
+		            <tbody data-bind-each="loanArr"></tbody>
+		            <tfoot>
+	                    <tr data-bind-visible="visibleLoan" style="display: none;">
+	                        <th scope="row" colspan="5" id="hr1">합계</th>
+	                        <td headers="h6 h6-c1 hr1"><strong data-bind-text="use_amt_sum"></strong></td>
+	                        <td headers="h6 h6-c2 hr1"><strong data-bind-text="use_fee_sum"></strong></td>
+	                        <td headers="h7 hr1"><strong data-bind-text="use_af_sum"></strong></td>
+	                    </tr>
+	                    <tr data-bind-visible="!visibleLoan" style="">
+	                        <th colspan="8">장기카드대출 이용내역이 없습니다.</th>
+	                    </tr>
+	                </tfoot>
+		        </table>
+	    	</td>
+	    </tr>
+	    <tr><td>&nbsp;</td></tr>
+	    <tr>
+	    	<td>
+	    		<table border="1">
+		            <caption>취소매출 상세내역</caption>
+		            <colgroup>
+		                <col style="width:10%">
+		                <col style="width:auto">
+		                <col style="width:10%">
+		                <col style="width:10%">
+		                <col style="width:10%">
+		                <col style="width:10%">
+		                <col style="width:10%">
+		                <col style="width:10%">
+		                <col style="width:10%">
+		            </colgroup>
+		            <thead>
+		                <tr>
+		                    <th scope="col">이용일자</th>
+		                    <th scope="col">이용카드</th>
+		                    <th scope="col">상품구분</th>
+		                    <th scope="col">이용가맹점</th>
+		                    <th scope="col">원거래금액</th>
+		                    <th scope="col">취소하신 금액</th>
+		                    <th scope="col">취소일자</th>
+		                    <th scope="col">처리일자</th>
+		                    <th scope="col">처리결과</th>
+		                </tr>
+		            </thead>
+		            <tfoot>
+	                    <tr data-bind-visible="cancelData_excel.length &lt; 1" style="">
+	                        <th colspan="9">취소매출 내역이 없습니다.</th>
+	                    </tr>
+	                </tfoot>
+		            <tbody data-bind-each="cancelData_excel"></tbody>
+		        </table>
+	    	</td><td>
+	    </td></tr>
+	    <tr><td>&nbsp;</td></tr>
+	    <tr>
+	    	<td>
+	    		<table border="1">
+		            <caption>할인혜택 상세내역 목록</caption>
+		            <colgroup>
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		            </colgroup>
+		            <thead>
+		                <tr>
+		                    <th scope="col" id="c1" rowspan="2">이용일자</th>
+		                    <th scope="col" id="c2" rowspan="2">이용가맹점</th>
+		                    <th scope="col" id="c3" rowspan="2">적용구분</th>
+		                    <th scope="colgroup" id="c4" colspan="2">이용금액</th>
+		                    <th scope="colgroup" id="c5" colspan="2">할인금액</th>
+		                    <th scope="col" id="c6" rowspan="2">할인내역</th>
+		                </tr>
+		                <tr>
+		                    <th scope="col" id="c4-c1" headers="b4">원금</th>
+		                    <th scope="col" id="c4-c2" headers="b4">수수료</th>
+		                    <th scope="col" id="c5-c1" headers="b5">원금</th>
+		                    <th scope="col" id="c5-c2" headers="b5">수수료</th>
+		                </tr>
+		            </thead>
+		             <tfoot>
+	                    <tr data-bind-visible="dcnt_amt_sum &gt; 0" style="display: none;">
+	                        <th scope="row" colspan="5" id="cr1">합계</th>
+	                        <td headers="c5 c5-c1 cr1"><strong data-bind-text="dcnt_amt_sum">0</strong></td>
+	                        <td headers="c5 c5-c2 cr1"><strong data-bind-text="dcnt_amt_fee_sum">0</strong></td>
+	                        <td>&nbsp;</td>
+	                    </tr>
+	                    <tr data-bind-visible="dcnt_amt_sum &lt; 1" style="">
+	                        <th colspan="8">할인혜택 상세내역이 없습니다.</th>
+	                    </tr>
+	                </tfoot>
+		            <tbody data-bind-each="discountData_excel"></tbody>
+		        </table>
+	    	</td>
+	    </tr>
+	    <tr><td>&nbsp;</td></tr>
+	    <tr>
+	    	<td>
+	    		<table border="1">
+		            <caption>종합통장대출 상세내역</caption>
+		            <colgroup>
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		                <col style="width:">
+		            </colgroup>
+		            <thead>
+		                <tr>
+		                    <th scope="col">대출일자</th>
+		                    <th scope="col">만기일자</th>
+		                    <th scope="col">약정한도</th>
+		                    <th scope="col" colspan="2">대출잔액</th>
+		                    <th scope="col" colspan="2">이자율</th>
+		                    <th scope="col">구분</th>
+		                </tr>
+		            </thead>
+		            <tfoot>
+	                    <tr data-bind-visible="bankLoanData_excel.length &lt; 1" style="">
+	                        <th colspan="8">종합통장대출 상세내역이 없습니다.</th>
+	                    </tr>
+	                </tfoot>
+		            <tbody data-bind-each="bankLoanData_excel"></tbody>
+		        </table>
+	    	</td><td>
+	    </td></tr>
+	    <tr><td><strong>※ 단기카드 대출(현금서비스)의 경우 상기 이용금액상의 수수료에는 CD기 이용수수료(700원 ~ 1,200원)는 포함되어 있습니다.</strong></td><td></td></tr>
+	</tbody></table>
+	</body> </html> 

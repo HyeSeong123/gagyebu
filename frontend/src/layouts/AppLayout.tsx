@@ -18,9 +18,28 @@ type MenuRow = {
 type MemberRow = {
   id: number;
   display_name: string;
+  user_db_id?: number | null;
+  role?: string;
 };
 
 const USER_AUDIENCE = 'user';
+const MEMBER_ADMIN_AUDIENCE = 'member_admin';
+
+const getTokenUserId = () => {
+  const token = localStorage.getItem('gagyebu_token');
+  if (!token) return null;
+  try {
+    const payload = token.split('.')[1];
+    if (!payload) return null;
+    const normalized = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const decoded = JSON.parse(atob(normalized));
+    const userId = decoded?.userId ?? decoded?.user_id ?? decoded?.id;
+    const numeric = Number(userId);
+    return Number.isFinite(numeric) ? numeric : null;
+  } catch {
+    return null;
+  }
+};
 
 const parseAudiences = (value: string) =>
   value
@@ -34,6 +53,7 @@ export default function AppLayout() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({});
   const location = useLocation();
   const navigate = useNavigate();
@@ -78,9 +98,18 @@ export default function AppLayout() {
   }, [navigate]);
 
   const visibleMenu = useMemo(() => {
+    const tokenUserId = getTokenUserId();
+    const currentMember = tokenUserId
+      ? members.find((member) => member.user_db_id === tokenUserId)
+      : null;
+    const audiences = new Set<string>([USER_AUDIENCE]);
+    if (currentMember?.role === 'owner') {
+      audiences.add(MEMBER_ADMIN_AUDIENCE);
+    }
+
     const base = menu
       .filter((item) => item.scope === 'user_app')
-      .filter((item) => parseAudiences(item.audiences).includes(USER_AUDIENCE))
+      .filter((item) => parseAudiences(item.audiences).some((aud) => audiences.has(aud)))
       .sort((a, b) => a.order - b.order);
 
     const ledger = base.find(
@@ -129,11 +158,35 @@ export default function AppLayout() {
 
   const isActive = (path: string) => location.pathname === path;
 
+  const currentTitle = useMemo(() => {
+    if (location.pathname.startsWith('/assets/member')) {
+      return '자산리포트';
+    }
+    if (location.pathname.startsWith('/reports')) {
+      return '통계';
+    }
+    if (visibleMenu.length === 0) return 'Gagyebu';
+    const pathname = location.pathname;
+    let best: MenuRow | null = null;
+    for (const item of visibleMenu) {
+      if (!item.path) continue;
+      if (pathname === item.path) {
+        if (!best || item.path.length > best.path.length) best = item;
+        continue;
+      }
+      if (pathname.startsWith(item.path + '/')) {
+        if (!best || item.path.length > best.path.length) best = item;
+      }
+    }
+    return best?.label || 'Gagyebu';
+  }, [location.pathname, visibleMenu]);
+
   const renderMenuItem = (item: MenuRow, depth: number) => {
     const children = childrenByParent.get(item.id) ?? [];
     const hasChildren = children.length > 0;
     const open = !!openIds[item.id];
     const padding = depth === 1 ? 'pl-2' : depth === 2 ? 'pl-6' : 'pl-10';
+    const dotClass = isActive(item.path) ? 'bg-emerald-500' : 'bg-slate-300';
 
     if (hasChildren) {
       return (
@@ -141,11 +194,14 @@ export default function AppLayout() {
           <button
             type="button"
             onClick={() => toggleOpen(item.id)}
-            className={`flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-emerald-50 ${padding}`}
+            className={`hud-menu-item flex w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm font-semibold text-slate-700 transition hover:bg-emerald-50 ${padding}`}
             aria-expanded={open}
           >
-            <span>{item.label}</span>
-            <span className="text-xs text-slate-400">{open ? '-' : '+'}</span>
+            <span className="flex items-center gap-3">
+              <span className={`h-2 w-2 rounded-full ${open ? 'bg-emerald-500' : 'bg-slate-300'}`} />
+              {item.label}
+            </span>
+            <span className="text-xs text-slate-400">{open ? '▾' : '▸'}</span>
           </button>
           {open && (
             <div className="space-y-1">
@@ -160,21 +216,24 @@ export default function AppLayout() {
       <Link
         key={item.id}
         to={item.path}
-        className={`block rounded-lg px-2 py-2 text-sm ${
+        className={`hud-menu-item relative block rounded-2xl px-3 py-2 text-sm transition ${
           isActive(item.path)
-            ? 'bg-emerald-100 text-emerald-700'
-            : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'
+            ? 'bg-emerald-100 text-emerald-800 shadow-sm'
+            : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'
         } ${padding}`}
       >
-        {item.label}
+        <span className="flex items-center gap-3">
+          <span className={`h-2 w-2 rounded-full ${dotClass}`} />
+          {item.label}
+        </span>
       </Link>
     );
   };
 
   const menuContent = (
-    <div className="space-y-4 text-sm">
-      {rootMenus.map((parent) => (
-        <div key={parent.id} className="space-y-1">
+    <div className="hud-menu-list space-y-4 text-sm">
+      {rootMenus.map((parent, idx) => (
+        <div key={parent.id} className="space-y-1" style={{ animationDelay: `${idx * 60}ms` }}>
           {renderMenuItem(parent, 1)}
         </div>
       ))}
@@ -183,52 +242,82 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="mx-auto flex min-h-screen max-w-6xl gap-6 px-6 py-8">
-        <aside className="hidden w-64 shrink-0 rounded-2xl border border-emerald-100 bg-white p-4 shadow-sm lg:block lg:sticky lg:top-8">
-          <div className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600">
-            Menu
-          </div>
-          {loading && <div className="text-sm text-slate-500">Loading...</div>}
-          {error && <div className="text-sm text-red-600">{error}</div>}
-          {!loading && !error && menuContent}
-        </aside>
-
-        <div className="flex-1 space-y-4">
-          <header className="flex items-center justify-between lg:hidden">
+      <div className="mx-auto min-h-screen w-full max-w-[1680px] px-4 py-8 lg:px-8">
+        <div className="space-y-4">
+          <header className="flex items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => setDrawerOpen(true)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm"
+              onClick={() => {
+                if (window.innerWidth < 1024) {
+                  setDrawerOpen(true);
+                } else {
+                  setSidebarOpen((prev) => !prev);
+                }
+              }}
+              className="hud-menu-toggle group inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-[0_6px_20px_-12px_rgba(15,23,42,0.5)] transition hover:border-emerald-200 hover:text-emerald-700"
             >
-              Menu
+              <span className="text-lg leading-none">☰</span>
             </button>
-            <div className="text-sm font-semibold text-slate-700">Gagyebu</div>
+            <div className="hud-top-title flex-1 text-center">
+              <div className="hud-top-title-kicker text-[10px] font-semibold uppercase tracking-[0.32em] text-slate-400">
+                GAGYEBU
+              </div>
+              <div className="hud-top-title-main mt-1 text-base font-semibold text-slate-700">
+                {currentTitle}
+              </div>
+            </div>
+            <div className="h-10 w-10" />
           </header>
 
-          <main className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <main className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
             <Outlet />
           </main>
         </div>
       </div>
 
-      {drawerOpen && (
-        <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setDrawerOpen(false)} />
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 hidden bg-black/30 lg:block"
+          onClick={() => setSidebarOpen(false)}
+        />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 transform border-r border-emerald-100 bg-white p-4 shadow-lg transition lg:hidden ${
+        className={`hud-sidebar fixed inset-y-0 left-0 z-50 hidden w-80 transform border-r border-emerald-100 bg-white/95 p-5 shadow-2xl backdrop-blur transition lg:block ${
+          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+        <div className="mb-4 flex items-center justify-end">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(false)}
+            className="rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-600"
+          >
+            닫기
+          </button>
+        </div>
+        {loading && <div className="text-sm text-slate-500">Loading...</div>}
+        {error && <div className="text-sm text-red-600">{error}</div>}
+        {!loading && !error && menuContent}
+      </aside>
+
+      {drawerOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden"
+          onClick={() => setDrawerOpen(false)}
+        />
+      )}
+      <aside
+        className={`hud-sidebar fixed inset-y-0 left-0 z-50 w-80 transform border-r border-emerald-100 bg-white/95 p-5 shadow-2xl backdrop-blur transition lg:hidden ${
           drawerOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="mb-4 flex items-center justify-between">
-          <div className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600">
-            Menu
-          </div>
+        <div className="mb-4 flex items-center justify-end">
           <button
             type="button"
             onClick={() => setDrawerOpen(false)}
-            className="rounded-md border border-slate-200 px-2 py-1 text-xs text-slate-600"
+            className="rounded-full border border-slate-200 px-2.5 py-1 text-xs text-slate-600"
           >
-            Close
+            닫기
           </button>
         </div>
         {loading && <div className="text-sm text-slate-500">Loading...</div>}

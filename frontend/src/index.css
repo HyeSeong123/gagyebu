@@ -2,11 +2,21 @@
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
   }
 
   body {
     @apply min-h-screen bg-white text-slate-800 dark:bg-slate-900 dark:text-slate-100;
     font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+}
+
+.hud-quick-fab-main-edge {
+  right: 16px;
+}
+
+@media (min-width: 1024px) {
+  .hud-quick-fab-main-edge {
+    right: 24px;
   }
 }
